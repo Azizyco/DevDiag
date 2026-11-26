@@ -1,0 +1,59 @@
+{
+  "name": "cek-laptop",
+  "productName": "CekLaptop",
+  "version": "1.0.0",
+  "description": "Portable laptop inspection & diagnostic tool",
+  "main": "src/main/main.js",
+  "author": "CekLaptop",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "icon": "electron scripts/make-icon.js",
+    "build": "electron-builder --win portable --x64",
+    "build:dir": "electron-builder --win dir --x64"
+  },
+  "dependencies": {
+    "@fontsource/chakra-petch": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@fontsource/orbitron": "5.3.0"
+  },
+  "devDependencies": {
+    "electron": "37.10.3",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "id.ceklaptop.app",
+    "productName": "CekLaptop",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "node_modules/@fontsource/orbitron/{400,500,700,900}.css",
+      "node_modules/@fontsource/chakra-petch/{400,500,600,700}.css",
+      "node_modules/@fontsource/jetbrains-mono/{400,500,700}.css",
+      "node_modules/@fontsource/*/files/*latin-*.woff2"
+    ],
+    "asar": true,
+    "compression": "maximum",
+    "win": {
+      "icon": "build/icon.png",
+      "requestedExecutionLevel": "requireAdministrator",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "CekLaptop-${version}-portable.exe",
+      "requestExecutionLevel": "admin"
+    }
+  }
+}
